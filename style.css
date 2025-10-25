@@ -1,0 +1,375 @@
+/* 1. Réinitialisation et Variables */
+:root {
+  /* Définition de couleurs réutilisables */
+  --primary-color: #2c666e;
+  --secondary-color: #07393c;
+  --background-color: #f0edee;
+  --card-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+  --task-bg: #eef0f2;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--background-color);
+  color: #333;
+
+  /* Centrage du contenu principal sur la page (Flexbox) */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding-top: 0;
+}
+
+/* 2. Style du Conteneur Principal (La carte de l'application) */
+.container {
+  position: relative;
+  width: 90%;
+  max-width: 500px;
+  background-color: var(--task-bg);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: var(--card-shadow);
+  padding-bottom: 60px;
+  margin: 20px 0;
+}
+
+/* Style du titre */
+h1 {
+  color: var(--primary-color);
+  text-align: center;
+  margin-bottom: 25px;
+  font-weight: 300;
+}
+
+/* règle pour le svg ajouter */
+.size-6 {
+  width: 15px;
+  height: 15px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Bouton nouvelle tache */
+#openModalBtn {
+  background-color: var(--primary-color);
+  color: white;
+  padding: 15px 20px;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+  transition: background-color ease-out 0.5s;
+}
+
+#openModalBtn:hover {
+  background-color: var(--secondary-color);
+}
+
+.add-task {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: auto;
+}
+.add-task span {
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* fenetre modal */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+}
+.modal-content {
+  background-color: #e8e8e8;
+  padding: 20px;
+  border-radius: 12px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: 400px;
+}
+.modal-buttons {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+/* From Uiverse.io by Maximinodotpy */
+.inputGroup {
+  font-family: "Segoe UI", sans-serif;
+  margin: 1em 0 1em 0;
+  max-width: 350px;
+  position: relative;
+}
+.inputGroup input {
+  font-size: 14px;
+  padding: 0.8em;
+  outline: none;
+  border: 2px solid rgb(200, 200, 200);
+  background-color: transparent;
+  border-radius: 20px;
+  width: 100%;
+  margin-left: 3px;
+}
+.inputGroup label {
+  font-size: 100%;
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0.8em;
+  margin-left: 0.5em;
+  pointer-events: none;
+  transition: all 0.3s ease;
+  color: rgb(100, 100, 100);
+}
+.inputGroup :is(input:focus, input:valid) ~ label {
+  transform: translateY(-50%) scale(0.9);
+  margin: 0em;
+  margin-left: 1.3em;
+  padding: 0.4em;
+  background-color: #e8e8e8;
+}
+
+/* From Uiverse.io by satyamchaudharydev */
+#addButton {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+#addButton {
+  position: relative;
+  display: flex;
+  font-weight: 600;
+  font-size: 14px;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#addButton p {
+  margin: 0;
+  position: relative;
+  font-size: 14px;
+  color: var(--primary-color);
+}
+
+#addButton::after {
+  position: absolute;
+  content: "";
+  width: 0;
+  left: 0;
+  bottom: -7px;
+  background: var(--primary-color);
+  height: 2px;
+  transition: 0.3s ease-out;
+}
+
+#addButton p::before {
+  position: absolute;
+  /*   box-sizing: border-box; */
+  content: "Ajouter";
+  width: 0%;
+  inset: 0;
+  color: var(--hovered-color);
+  overflow: hidden;
+  transition: 0.3s ease-out;
+}
+
+#addButton:hover::after {
+  width: 100%;
+}
+
+#addButton:hover p::before {
+  width: 100%;
+}
+
+#addButton:hover svg {
+  transform: translateX(4px);
+  color: var(--hovered-color);
+}
+
+#addButton svg {
+  color: var(--primary-color);
+  transition: 0.2s;
+  position: relative;
+  width: 15px;
+  transition-delay: 0.2s;
+}
+
+/* ...existing code... */
+#taskList li {
+  display: flex;
+  align-items: center;
+  gap: 12px; /* espace entre checkbox, texte, bouton */
+  padding: 12px 16px;
+  margin: 8px 0;
+  border-radius: 8px;
+  /* box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); */
+  transition: all 0.18s ease;
+}
+
+/* ...existing code... */
+#taskList input[type="checkbox"] {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 1.6px solid rgb(200, 200, 200);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  flex: 0 0 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  box-sizing: border-box;
+  transition: background-color 0.5s ease-in, transform 0.5s ease-in,
+    border-color 0.5s ease-in;
+}
+
+/* au clic : change la couleur et réduit la taille (effet "press") */
+#taskList input[type="checkbox"]:checked {
+  background-color: var(--primary-color);
+  border-color: var(--primary-color);
+  transform: scale(0.5);
+}
+
+/* supprimer l'ancien symbole de coche si présent */
+#taskList input[type="checkbox"]::after,
+#taskList input[type="checkbox"]:checked::after {
+  content: none;
+}
+/* ...existing code... */
+
+/* rendre le span transformable et animer le changement */
+#taskList span {
+  display: inline-block; /* nécessaire pour pouvoir appliquer transform */
+  transform-origin: left center;
+  transition: transform 0.18s ease, color 0.18s ease, opacity 0.18s ease;
+  flex: 1 1 auto;
+  margin: 0;
+  word-break: break-word;
+}
+
+/* quand la tâche est complétée : barré + réduction de taille */
+#taskList li.completed span,
+#taskList input[type="checkbox"]:checked + span {
+  color: #999;
+  opacity: 0.9;
+  transform: scale(0.92); /* ajuste la valeur pour réduire plus ou moins */
+}
+
+/* bouton poubelle aligné à droite */
+#taskList .delete-btn {
+  margin-left: auto; /* pousse le bouton à l'extrémité droite */
+  background: none;
+  border: none;
+  color: #ff5757;
+  padding: 6px;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+#taskList li:hover .delete-btn {
+  opacity: 1;
+}
+
+#taskList .delete-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* From Uiverse.io by satyamchaudharydev */
+#addButton {
+  padding: 0;
+  margin: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+#addButton {
+  --primary-color: #07393c;
+  --hovered-color: #07393c;
+  position: relative;
+  display: flex;
+  font-weight: 600;
+  font-size: 14px;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+#addButton p {
+  margin: 0;
+  position: relative;
+  font-size: 14px;
+  color: var(--primary-color);
+}
+
+#addButton::after {
+  position: absolute;
+  content: "";
+  width: 0;
+  left: 0;
+  bottom: -7px;
+  background: var(--hovered-color);
+  height: 2px;
+  transition: 0.3s ease-out;
+}
+
+#addButton p::before {
+  position: absolute;
+  /*   box-sizing: border-box; */
+  content: "Ajouter";
+  width: 0%;
+  inset: 0;
+  color: var(--hovered-color);
+  overflow: hidden;
+  transition: 0.3s ease-out;
+}
+
+#addButton:hover::after {
+  width: 100%;
+}
+
+#addButton:hover p::before {
+  width: 100%;
+}
+
+#addButton:hover svg {
+  transform: translateX(4px);
+  color: var(--hovered-color);
+}
+
+#addButton svg {
+  color: var(--primary-color);
+  transition: 0.2s;
+  position: relative;
+  width: 15px;
+  transition-delay: 0.2s;
+}
