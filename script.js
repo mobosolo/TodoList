@@ -1,8 +1,9 @@
 class Task {
-  constructor(id, description, completed = false) {
+  constructor(id, description, completed = false, dueDate) {
     this.id = id;
     this.description = description;
     this.completed = completed;
+    this.dueDate = dueDate;
   }
 }
 
@@ -65,6 +66,34 @@ const taskInput = document.querySelector("#taskInput");
 const modal = document.querySelector("#taskModal");
 const openModalBtn = document.querySelector("#openModalBtn");
 const cancelButton = document.querySelector("#cancelButton");
+// nouveaux selecteur pour la date
+const dayNameDisplay = document.querySelector("#dayName");
+const dayDetailsDisplay = document.querySelector("#dayDetails");
+const prevDayBtn = document.querySelector("#prevDayBtn");
+const nextDayBtn = document.querySelector("#nextDayBtn");
+
+let currentDate = new Date();// date actuel
+
+function updateDateDisplay() {
+  // Options pour le nom du jour (ex: "Jeudi")
+  const dayNameOptions = {
+    weekday: "long",
+  };
+
+  // Options pour les détails (ex: "30 octobre 2025")
+  const dayDetailsOptions = {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  };
+
+  // formatage et affichage
+  const dayName = currentDate.toLocaleDateString("fr-FR", dayNameOptions);
+  dayNameDisplay.textContent = dayName;
+
+  const dayDetails = currentDate.toLocaleDateString("fr-FR", dayDetailsOptions);
+  dayDetailsDisplay.textContent = dayDetails;
+}
 
 // Ouvrir le modal
 openModalBtn.addEventListener("click", () => {
@@ -88,7 +117,6 @@ window.addEventListener("click", (event) => {
 function renderTasks() {
   taskList.innerHTML = "";
 
-  // ...existing code...
   taskManager.tasks.forEach((task) => {
     const li = document.createElement("li");
     li.dataset.taskId = task.id; // <-- ajouté : permet de retrouver l'id via la délégation d'événements
@@ -118,7 +146,6 @@ function renderTasks() {
 
     taskList.appendChild(li);
   });
-  // ...existing code...
 }
 
 function init() {
@@ -158,6 +185,7 @@ function init() {
     }
   });
   renderTasks();
+  updateDateDisplay();
 }
 
 document.addEventListener("DOMContentLoaded", init);

@@ -48,6 +48,61 @@ h1 {
   font-weight: 300;
 }
 
+/* Style pour la navigation de date */
+.date-navigation {
+  display: flex;
+  justify-content: space-between; /* Pour espacer les boutons de la date */
+  align-items: center;
+  margin-bottom: 25px; /* Pour séparer de la liste des tâches */
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+#currentDateDisplay {
+  font-size: 1.2em;
+  color: var(--primary-color);
+  text-align: center;
+  flex-grow: 1; /* Permet à la date de prendre l'espace restant */
+  display: flex;
+  flex-direction: column; /* Empile les enfants verticalement */
+  align-items: center; /* Centre le texte horizontalement */
+  flex-grow: 1;
+  line-height: 1.2; /* Réduit l'espace vertical entre les lignes */
+}
+
+/* Style pour le jour de la semaine (en grand) */
+.day-name {
+  font-size: 2.5em; /* Très grande taille */
+
+  color: var(--secondary-color); /* Pour le mettre en évidence */
+  text-transform: capitalize; /* Met la première lettre en majuscule */
+}
+
+/* Style pour le jour et le mois (plus petit) */
+.day-details {
+  font-size: 0.6em; /* Plus petite taille */
+  color: rgb(200, 200, 200);
+}
+
+.date-navigation button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #555; /* Couleur de base des flèches */
+  transition: color 0.2s;
+  padding: 5px;
+  display: flex; /* Pour centrer le SVG */
+}
+
+.date-navigation button:hover {
+  color: var(--secondary-color);
+}
+
+.date-navigation button svg {
+  width: 24px; /* Ajustez la taille de l'icône SVG */
+  height: 24px;
+}
+
 /* règle pour le svg ajouter */
 .size-6 {
   width: 15px;
